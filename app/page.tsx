@@ -1,4 +1,5 @@
 import { siteConfig } from "../site.config";
+import { IntakeForm } from "./components/IntakeForm";
 
 const services = [
   {
@@ -65,10 +66,11 @@ export default function Home() {
           <a href="#services">Services</a>
           <a href="#process">How it works</a>
           <a href="#customs">Custom builds</a>
+          <a href="#intake">Get a quote</a>
           <a href="#faq">FAQ</a>
         </nav>
 
-        <a className="button button-small" href="#contact">Request an estimate</a>
+        <a className="button button-small" href="#intake">Request an estimate</a>
       </header>
 
       <section className="hero" id="top">
@@ -80,7 +82,7 @@ export default function Home() {
             you actually use your devices—without the runaround.
           </p>
           <div className="hero-actions">
-            <a className="button" href="#contact">Start your repair <span aria-hidden="true">→</span></a>
+            <a className="button" href="#intake">Start your repair <span aria-hidden="true">→</span></a>
             <a className="text-link" href="#services">Explore services <span aria-hidden="true">↓</span></a>
           </div>
           <div className="trust-row" aria-label="Service promises">
@@ -142,7 +144,7 @@ export default function Home() {
           ))}
         </div>
 
-        <p className="service-note">Don’t see your issue? <a href="#contact">Tell us what’s going on →</a></p>
+        <p className="service-note">Don’t see your issue? <a href="#intake">Tell us what’s going on →</a></p>
       </section>
 
       <section className="process-section" id="process">
@@ -155,7 +157,7 @@ export default function Home() {
           <ol className="process-list">
             <li>
               <span>01</span>
-              <div><h3>Tell us the problem</h3><p>Call, text, or email with the device, symptoms, and anything you’ve already tried.</p></div>
+              <div><h3>Tell us the problem</h3><p>Complete the quote form with the device, symptoms, and anything you’ve already tried.</p></div>
             </li>
             <li>
               <span>02</span>
@@ -179,7 +181,7 @@ export default function Home() {
             <li><span>✓</span> Clean assembly and cable management</li>
             <li><span>✓</span> Setup, testing, and a straightforward handoff</li>
           </ul>
-          <a className="button" href="#contact">Plan a custom build <span aria-hidden="true">→</span></a>
+          <a className="button" href="#intake">Plan a custom build <span aria-hidden="true">→</span></a>
         </div>
 
         <div className="build-board" aria-label="Custom PC build planning graphic">
@@ -212,6 +214,25 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="intake-section" id="intake">
+        <div className="section intake-layout">
+          <div className="intake-intro">
+            <p className="eyebrow eyebrow-dark"><span /> Start your quote</p>
+            <h2>Tell us once.<br /><em>We’ll take it from here.</em></h2>
+            <p>
+              Share the device and the problem at your convenience. Your request
+              goes into a private work queue and we’ll follow up with next steps.
+            </p>
+            <ul className="intake-points">
+              <li><span>01</span><strong>No obligation</strong><small>Submitting a request doesn’t authorize any repair work.</small></li>
+              <li><span>02</span><strong>One organized request</strong><small>Your contact, device, and issue details stay together.</small></li>
+              <li><span>03</span><strong>Human follow-up</strong><small>You’ll hear back through the contact method you choose.</small></li>
+            </ul>
+          </div>
+          <IntakeForm />
+        </div>
+      </section>
+
       <section className="section faq-section" id="faq">
         <div className="faq-heading">
           <p className="eyebrow"><span /> Good to know</p>
@@ -230,9 +251,9 @@ export default function Home() {
       <section className="contact-section" id="contact">
         <div className="contact-inner">
           <div className="contact-copy">
-            <p className="eyebrow eyebrow-dark"><span /> Let’s get it fixed</p>
-            <h2>What’s your device<br /><em>doing—or not doing?</em></h2>
-            <p>Send the device type, model, and a quick description. Photos or screenshots can help, too.</p>
+            <p className="eyebrow eyebrow-dark"><span /> Prefer to talk?</p>
+            <h2>Reach out<br /><em>your way.</em></h2>
+            <p>The quote form is the fastest way to send all the details, but call, text, or email if you’d rather start with a conversation.</p>
           </div>
           <div className="contact-options">
             <a href={`tel:${siteConfig.phoneHref}`}>
@@ -264,7 +285,7 @@ export default function Home() {
           <div><strong>{siteConfig.businessName}</strong><small>{siteConfig.descriptor}</small></div>
         </div>
         <p>Repairs and custom builds, how you want them.</p>
-        <div className="footer-links"><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="#top">Back to top ↑</a></div>
+        <div className="footer-links"><a href="#services">Services</a><a href="#process">Process</a><a href="#intake">Get a quote</a><a href="#faq">FAQ</a><a href="#top">Back to top ↑</a></div>
         <small className="copyright">© {new Date().getFullYear()} {siteConfig.businessName}. All rights reserved.</small>
       </footer>
     </main>

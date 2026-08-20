@@ -24,6 +24,11 @@ test("server-renders the complete business homepage", async () => {
   assert.match(html, /Your tech\./);
   assert.match(html, /PC &amp; laptop repair/);
   assert.match(html, /Custom PC builds/);
+  assert.match(html, /Tell us once\./);
+  assert.match(html, /name="deviceType"/);
+  assert.match(html, /name="preferredContact"/);
+  assert.match(html, /name="description"/);
+  assert.match(html, /Send my quote request/);
   assert.match(html, /\(470\) 781-4774/);
   assert.match(html, /itshowyouwantit@gmail\.com/);
   assert.match(html, /href="tel:\+14707814774"/);
@@ -35,11 +40,12 @@ test("server-renders the complete business homepage", async () => {
 });
 
 test("keeps business details centralized and starter content removed", async () => {
-  const [page, layout, config, packageJson] = await Promise.all([
+  const [page, layout, config, packageJson, adminApi] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
     readFile(new URL("../site.config.ts", import.meta.url), "utf8"),
     readFile(new URL("../package.json", import.meta.url), "utf8"),
+    readFile(new URL("../app/api/admin/intake/route.ts", import.meta.url), "utf8"),
   ]);
 
   assert.match(page, /siteConfig\.phoneHref/);
@@ -47,5 +53,7 @@ test("keeps business details centralized and starter content removed", async () 
   assert.match(config, /\(470\) 781-4774/);
   assert.match(config, /itshowyouwantit@gmail\.com/);
   assert.match(layout, /openGraph/);
+  assert.match(adminApi, /cf-access-jwt-assertion/);
+  assert.match(adminApi, /siteConfig\.email/);
   assert.doesNotMatch(`${page}\n${layout}\n${packageJson}`, /codex-preview|react-loading-skeleton|SkeletonPreview/);
 });
